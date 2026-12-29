@@ -25,6 +25,18 @@ exports.handler = async (event) => {
       return { statusCode: 200, body: "skipped" };
     }
 
+    // Respect the interest checkboxes: if the form has an "interest" field,
+    // only subscribe when the newsletter option was checked.
+    const interestKey = Object.keys(data).find((k) => k.toLowerCase().includes("interest"));
+    if (interestKey) {
+      const v = data[interestKey];
+      const interests = (Array.isArray(v) ? v.join(",") : String(v || "")).toLowerCase();
+      if (!interests.includes("newsletter") && !interests.includes("download")) {
+        console.log("Newsletter not requested; skipping subscribe for", email);
+        return { statusCode: 200, body: "skipped - no newsletter opt-in" };
+      }
+    }
+
     const customFields = [];
     const name = find(["name"]);
     const company = find(["company"]);
