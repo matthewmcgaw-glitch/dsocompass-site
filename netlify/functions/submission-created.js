@@ -61,6 +61,7 @@ exports.handler = async (event) => {
           utm_medium: "site_form",
           utm_campaign: (payload && payload.form_name) || "contact",
           custom_fields: customFields,
+          automation_ids: ["aut_98ec2a31-4bf7-4d48-a64c-6055db9ff778"],
         }),
       }
     );
